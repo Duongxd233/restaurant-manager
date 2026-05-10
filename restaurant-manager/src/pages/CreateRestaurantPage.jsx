@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -60,7 +61,7 @@ export default function CreateRestaurantPage() {
     setLoading(true)
     setServerError('')
     try {
-      const res = await fetch('http://localhost:8080/api/restaurants', {
+      const res = await fetch(`${API_URL}/api/restaurants`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

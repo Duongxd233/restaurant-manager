@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import RestaurantSidebar from '../components/RestaurantSidebar'
@@ -120,7 +121,7 @@ export default function RestaurantDetailPage() {
   useEffect(() => {
     if (role !== 'ADMIN') return
     setLoadingCode(true)
-    fetch(`http://localhost:8080/api/restaurants/${restaurantId}/invite-code`, {
+    fetch(`${API_URL}/api/restaurants/${restaurantId}/invite-code`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
@@ -132,7 +133,7 @@ export default function RestaurantDetailPage() {
   async function handleRegenerate() {
     setRegenerating(true)
     try {
-      const res = await fetch(`http://localhost:8080/api/restaurants/${restaurantId}/invite-code/regenerate`, {
+      const res = await fetch(`${API_URL}/api/restaurants/${restaurantId}/invite-code/regenerate`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${contextToken}` },
       })
@@ -155,8 +156,8 @@ export default function RestaurantDetailPage() {
     const headers = { Authorization: `Bearer ${contextToken}` }
 
     Promise.all([
-      fetch(`http://localhost:8080/api/${restaurantId}/orders`, { headers }).then((r) => r.json()),
-      fetch(`http://localhost:8080/api/${restaurantId}/menu/items`, { headers }).then((r) => r.json()),
+      fetch(`${API_URL}/api/${restaurantId}/orders`, { headers }).then((r) => r.json()),
+      fetch(`${API_URL}/api/${restaurantId}/menu/items`, { headers }).then((r) => r.json()),
     ])
       .then(([ordersData, menuData]) => {
         setOrders(Array.isArray(ordersData) ? ordersData : (ordersData.result ?? []))

@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useEffect, useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useJoinRestaurant } from '../hooks/useJoinRestaurant'
@@ -115,7 +116,7 @@ export default function RestaurantListPage() {
     const token = localStorage.getItem('accessToken')
     setAccessingId(restaurantId)
     try {
-      const res = await fetch(`http://localhost:8080/api/auth/restaurants/${restaurantId}/session`, {
+      const res = await fetch(`${API_URL}/api/auth/restaurants/${restaurantId}/session`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       })
@@ -142,7 +143,7 @@ export default function RestaurantListPage() {
     if (!token) { navigate('/login'); return }
 
     setLoading(true)
-    fetch('http://localhost:8080/api/restaurants/my-list', {
+    fetch(`${API_URL}/api/restaurants/my-list`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => {

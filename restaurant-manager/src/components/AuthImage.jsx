@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useEffect, useState } from 'react'
 
 export default function AuthImage({ fileName, alt, className }) {
@@ -9,7 +10,7 @@ export default function AuthImage({ fileName, alt, className }) {
     const token = localStorage.getItem('accessToken')
     let objectUrl = null
 
-    fetch(`http://localhost:8080/media/${fileName}`, {
+    fetch(`${API_URL}/media/${fileName}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((r) => {

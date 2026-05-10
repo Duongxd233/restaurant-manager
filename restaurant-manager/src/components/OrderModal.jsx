@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useCallback, useEffect, useState } from 'react'
 import AuthImage from './AuthImage'
 
@@ -62,7 +63,7 @@ export default function OrderModal({ restaurantId, contextToken, table, initialO
     setLoadingOrder(true)
     try {
       const res = await fetch(
-        `http://localhost:8080/api/${restaurantId}/tables/${table.id}/active-order`,
+        `${API_URL}/api/${restaurantId}/tables/${table.id}/active-order`,
         { headers: { Authorization: `Bearer ${contextToken}` } }
       )
       if (res.status === 404) { setOrder(null); return }
@@ -75,7 +76,7 @@ export default function OrderModal({ restaurantId, contextToken, table, initialO
   // ── fetch menu items ──
   useEffect(() => {
     if (!initialOrder) fetchOrder()
-    fetch(`http://localhost:8080/api/${restaurantId}/menu/items`, {
+    fetch(`${API_URL}/api/${restaurantId}/menu/items`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
@@ -90,7 +91,7 @@ export default function OrderModal({ restaurantId, contextToken, table, initialO
     const qty = Math.max(1, Number(quantities[menuItem.id] || 1))
     setAddingFor(menuItem.id)
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/orders/${order.id}/items`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/orders/${order.id}/items`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
         body: JSON.stringify({ items: [{ menuItemId: menuItem.id, quantity: qty, note: '' }] }),
@@ -114,7 +115,7 @@ export default function OrderModal({ restaurantId, contextToken, table, initialO
     )
     try {
       const res = await fetch(
-        `http://localhost:8080/api/${restaurantId}/orders/${order.id}/items/${item.id}`,
+        `${API_URL}/api/${restaurantId}/orders/${order.id}/items/${item.id}`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
@@ -138,7 +139,7 @@ export default function OrderModal({ restaurantId, contextToken, table, initialO
     setOrder((p) => p ? { ...p, items: p.items.filter((i) => i.id !== itemId) } : p)
     try {
       const res = await fetch(
-        `http://localhost:8080/api/${restaurantId}/orders/${order.id}/items/${itemId}`,
+        `${API_URL}/api/${restaurantId}/orders/${order.id}/items/${itemId}`,
         { method: 'DELETE', headers: { Authorization: `Bearer ${contextToken}` } }
       )
       if (!res.ok) {

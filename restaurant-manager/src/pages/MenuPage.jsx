@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import RestaurantSidebar from '../components/RestaurantSidebar'
@@ -103,7 +104,7 @@ export default function MenuPage() {
   const fetchCategories = useCallback(() => {
     if (!contextToken) { navigate('/restaurants'); return }
     setCatsLoading(true)
-    fetch(`http://localhost:8080/api/${restaurantId}/menu/categories`, {
+    fetch(`${API_URL}/api/${restaurantId}/menu/categories`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
@@ -116,8 +117,8 @@ export default function MenuPage() {
     if (!contextToken) return
     setItemsLoading(true)
     const url = catId
-      ? `http://localhost:8080/api/${restaurantId}/menu/categories/${catId}/items`
-      : `http://localhost:8080/api/${restaurantId}/menu/items`
+      ? `${API_URL}/api/${restaurantId}/menu/categories/${catId}/items`
+      : `${API_URL}/api/${restaurantId}/menu/items`
     fetch(url, { headers: { Authorization: `Bearer ${contextToken}` } })
       .then((r) => r.json())
       .then((d) => setItems(Array.isArray(d) ? d : (d.result ?? [])))
@@ -148,8 +149,8 @@ export default function MenuPage() {
     setSavingCat(true)
     try {
       const url = catModal === 'add'
-        ? `http://localhost:8080/api/${restaurantId}/menu/categories`
-        : `http://localhost:8080/api/${restaurantId}/menu/categories/${editCatId}`
+        ? `${API_URL}/api/${restaurantId}/menu/categories`
+        : `${API_URL}/api/${restaurantId}/menu/categories/${editCatId}`
       const res = await fetch(url, {
         method: catModal === 'add' ? 'POST' : 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
@@ -167,7 +168,7 @@ export default function MenuPage() {
     if (!deleteCat) return
     setDeletingCat(true)
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/menu/categories/${deleteCat.id}`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/menu/categories/${deleteCat.id}`, {
         method: 'DELETE', headers: { Authorization: `Bearer ${contextToken}` },
       })
       if (!res.ok) { const d = await res.json().catch(() => ({})); notify('error', d.message || 'Xóa danh mục thất bại.'); return }
@@ -217,7 +218,7 @@ export default function MenuPage() {
       const token = localStorage.getItem('accessToken')
       const fd = new FormData()
       fd.append('file', file)
-      const res = await fetch('http://localhost:8080/media/upload', {
+      const res = await fetch(`${API_URL}/media/upload`, {
         method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd,
       })
       const data = await res.json().catch(() => null)
@@ -242,8 +243,8 @@ export default function MenuPage() {
         status: Number(itemForm.status), menuCategoryId: Number(itemForm.menuCategoryId),
       }
       const url = itemModal === 'add'
-        ? `http://localhost:8080/api/${restaurantId}/menu/items`
-        : `http://localhost:8080/api/${restaurantId}/menu/items/${editItemId}`
+        ? `${API_URL}/api/${restaurantId}/menu/items`
+        : `${API_URL}/api/${restaurantId}/menu/items/${editItemId}`
       const res = await fetch(url, {
         method: itemModal === 'add' ? 'POST' : 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
@@ -261,7 +262,7 @@ export default function MenuPage() {
     if (!deleteItem) return
     setDeletingItem(true)
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/menu/items/${deleteItem.id}`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/menu/items/${deleteItem.id}`, {
         method: 'DELETE', headers: { Authorization: `Bearer ${contextToken}` },
       })
       if (!res.ok) { const d = await res.json().catch(() => ({})); notify('error', d.message || 'Xóa món thất bại.'); return }

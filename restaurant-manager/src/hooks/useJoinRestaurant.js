@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useState } from 'react'
 
 export function useJoinRestaurant(onSuccess) {
@@ -25,7 +26,7 @@ export function useJoinRestaurant(onSuccess) {
 
     setJoining(true)
     try {
-      const res = await fetch('http://localhost:8080/api/restaurants/join', {
+      const res = await fetch(`${API_URL}/api/restaurants/join`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

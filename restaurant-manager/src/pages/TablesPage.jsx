@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useCallback, useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import RestaurantSidebar from '../components/RestaurantSidebar'
@@ -69,7 +70,7 @@ export default function TablesPage() {
   const fetchTables = useCallback(() => {
     if (!contextToken) { navigate('/restaurants'); return }
     setLoading(true)
-    fetch(`http://localhost:8080/api/${restaurantId}/table`, {
+    fetch(`${API_URL}/api/${restaurantId}/table`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
@@ -110,8 +111,8 @@ export default function TablesPage() {
         ...(modal === 'edit' && { status: form.status }),
       }
       const url = modal === 'add'
-        ? `http://localhost:8080/api/${restaurantId}/table`
-        : `http://localhost:8080/api/${restaurantId}/table/${editId}`
+        ? `${API_URL}/api/${restaurantId}/table`
+        : `${API_URL}/api/${restaurantId}/table/${editId}`
       const res = await fetch(url, {
         method: modal === 'add' ? 'POST' : 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
@@ -137,7 +138,7 @@ export default function TablesPage() {
     if (!toDelete) return
     setDeleting(true)
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/table/${toDelete.id}`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/table/${toDelete.id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${contextToken}` },
       })
@@ -156,7 +157,7 @@ export default function TablesPage() {
   async function handleCreateOrder(tableId, table) {
     setOrderingFor(tableId)
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/orders`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
         body: JSON.stringify({ tableId }),

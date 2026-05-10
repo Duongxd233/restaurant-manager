@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useCallback, useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import RestaurantSidebar from '../components/RestaurantSidebar'
@@ -166,7 +167,7 @@ export default function StaffPage() {
   const fetchMembers = useCallback(() => {
     if (!contextToken) { navigate('/restaurants'); return }
     setLoading(true)
-    fetch(`http://localhost:8080/api/${restaurantId}/members`, {
+    fetch(`${API_URL}/api/${restaurantId}/members`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
@@ -187,7 +188,7 @@ export default function StaffPage() {
     setSavingRole(true)
     try {
       const res = await fetch(
-        `http://localhost:8080/api/${restaurantId}/members/${roleModal.member.userId}/role`,
+        `${API_URL}/api/${restaurantId}/members/${roleModal.member.userId}/role`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
@@ -208,7 +209,7 @@ export default function StaffPage() {
     setKicking(true)
     try {
       const res = await fetch(
-        `http://localhost:8080/api/${restaurantId}/members/${kickModal.userId}`,
+        `${API_URL}/api/${restaurantId}/members/${kickModal.userId}`,
         { method: 'DELETE', headers: { Authorization: `Bearer ${contextToken}` } }
       )
       if (!res.ok) {

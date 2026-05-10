@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 const ALL_KEYS = [
   'accessToken',
   'username',
@@ -11,7 +12,7 @@ export async function performLogout(navigate) {
   const token = localStorage.getItem('accessToken')
   try {
     if (token) {
-      await fetch('http://localhost:8080/api/auth/logout', {
+      await fetch(`${API_URL}/api/auth/logout`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       })

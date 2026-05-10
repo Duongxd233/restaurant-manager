@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useCallback, useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import RestaurantSidebar from '../components/RestaurantSidebar'
@@ -118,7 +119,7 @@ export default function OrdersPage() {
   const fetchOrders = useCallback(() => {
     if (!contextToken) { navigate('/restaurants'); return }
     setLoading(true)
-    fetch(`http://localhost:8080/api/${restaurantId}/orders`, {
+    fetch(`${API_URL}/api/${restaurantId}/orders`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
@@ -132,7 +133,7 @@ export default function OrdersPage() {
   async function handleAction(orderId, action) {
     setActionLoading(orderId + action)
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/orders/${orderId}/${action}`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/orders/${orderId}/${action}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${contextToken}` },
       })
@@ -153,7 +154,7 @@ export default function OrdersPage() {
   async function handlePayment(orderId, paymentMethod, amount) {
     setActionLoading(orderId + 'payment')
     try {
-      const res = await fetch(`http://localhost:8080/api/${restaurantId}/orders/${orderId}/payment`, {
+      const res = await fetch(`${API_URL}/api/${restaurantId}/orders/${orderId}/payment`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${contextToken}` },
         body: JSON.stringify({ paymentMethod, amount: Number(amount) }),

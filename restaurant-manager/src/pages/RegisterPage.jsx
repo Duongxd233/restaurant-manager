@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -70,7 +71,7 @@ export default function RegisterPage() {
     setLoading(true)
     setServerError('')
     try {
-      const res = await fetch('http://localhost:8080/user', {
+      const res = await fetch(`${API_URL}/user`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -89,7 +90,7 @@ export default function RegisterPage() {
       }
 
       // Auto-login sau khi đăng ký thành công
-      const loginRes = await fetch('http://localhost:8080/api/auth/login', {
+      const loginRes = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: form.username, password: form.password }),

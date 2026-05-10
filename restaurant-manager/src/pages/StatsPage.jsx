@@ -1,3 +1,4 @@
+﻿import { API_URL } from '../config'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import RestaurantSidebar from '../components/RestaurantSidebar'
@@ -194,7 +195,7 @@ export default function StatsPage() {
   const fetchOrders = useCallback(() => {
     if (!contextToken) { navigate('/restaurants'); return }
     setLoading(true)
-    fetch(`http://localhost:8080/api/${restaurantId}/orders`, {
+    fetch(`${API_URL}/api/${restaurantId}/orders`, {
       headers: { Authorization: `Bearer ${contextToken}` },
     })
       .then((r) => r.json())
